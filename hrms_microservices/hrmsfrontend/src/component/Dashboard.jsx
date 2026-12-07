@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import './shared/NexoraUI.css';
 import './Dashboard.css';
@@ -47,7 +47,7 @@ function getInitials(name = 'Employee') {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'E';
 }
 
-const CHART_COLORS = ['#3b5bfd', '#10b981', '#6366f1', '#111827', '#a3e635', '#f59e0b'];
+const CHART_COLORS = ['#2d7258', '#e27d62', '#78a981', '#c99e4f', '#547d67', '#9a6653'];
 
 function Dashboard() {
   const location = useLocation();
@@ -162,10 +162,13 @@ function Dashboard() {
       navigate('/Login', { replace: true });
       return;
     }
-    loadAllEmployees();
-    loadAttendance();
-    loadMonthlyAttendance();
-    loadPayrollData();
+    const requestId = window.setTimeout(() => {
+      loadAllEmployees();
+      loadAttendance();
+      loadMonthlyAttendance();
+      loadPayrollData();
+    }, 0);
+    return () => window.clearTimeout(requestId);
   }, [employeeId, loadAllEmployees, loadAttendance, loadMonthlyAttendance, loadPayrollData, navigate]);
 
   const handleMarkAttendance = async (actionType) => {

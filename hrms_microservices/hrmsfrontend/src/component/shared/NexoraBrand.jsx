@@ -1,5 +1,3 @@
-import React from 'react';
-
 /** Shared Nexora wordmark used by the employee portal pages. */
 export default function NexoraBrand({ className = '', subtitle = false }) {
   return (

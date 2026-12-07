@@ -1,9 +1,14 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import './shared/NexoraUI.css';
 import './shared/Auth.css';
 import './Home.css';
 import NexoraBrand from './shared/NexoraBrand';
+
+const features = [
+  { icon: '01', title: 'Know where you stand', description: 'See your attendance at a glance and keep your daily record up to date.' },
+  { icon: '02', title: 'Keep your details close', description: 'Find the employee information connected to your account in one place.' },
+  { icon: '03', title: 'A simpler workday', description: 'Move between your profile, attendance and payroll without the clutter.' },
+];
 
 function Home() {
   return (
@@ -11,58 +16,62 @@ function Home() {
       <header className="nx-home__header">
         <NexoraBrand subtitle />
         <nav className="nx-home__nav" aria-label="Main navigation">
-          <a href="#features">Your workspace</a>
+          <a href="#features">Explore</a>
           <Link to="/Login">Sign in</Link>
-          <Link className="nexora-button nx-home__nav-cta" to="/Registration">Get started <span aria-hidden="true">↗</span></Link>
+          <Link className="nexora-button nx-home__nav-cta" to="/Registration">Create account <span aria-hidden="true">&rarr;</span></Link>
         </nav>
       </header>
 
       <section className="nx-home__hero">
         <div className="nx-home__copy">
-          <span className="nx-auth__eyebrow">EMPLOYEE &amp; WORKFORCE MANAGEMENT</span>
-          <h1>Your workday, <span>in sync.</span></h1>
-          <p>A simpler way to stay connected to your employee profile and attendance. Everything you need for your workday, in one calm workspace.</p>
+          <span className="nx-auth__eyebrow">NEXORA / PEOPLE OPERATIONS</span>
+          <h1>Work feels better <span>in rhythm.</span></h1>
+          <p>Your employee essentials, brought together in a workspace that keeps the day moving. Review your profile, mark attendance and stay up to date.</p>
           <div className="nx-home__actions">
-            <Link className="nexora-button" to="/Login">Open your workspace <span aria-hidden="true">→</span></Link>
-            <Link className="nx-home__secondary" to="/Registration">Create an account <span aria-hidden="true">↗</span></Link>
+            <Link className="nexora-button" to="/Login">Enter your workspace <span aria-hidden="true">&rarr;</span></Link>
+            <Link className="nx-home__secondary" to="/Registration">New to Nexora? Join here</Link>
           </div>
-          <div className="nx-home__trust"><span className="nx-home__trust-icon">✓</span> Simple. Clear. People-first.</div>
+          <div className="nx-home__trust"><span className="nx-home__trust-icon" aria-hidden="true">&#10003;</span> Designed around the people doing the work.</div>
         </div>
 
-        <div className="nx-home__visual" aria-label="Preview of the Nexora employee workspace">
+        <div className="nx-home__visual" aria-label="Illustration of the employee workspace">
           <div className="nx-home__orb nx-home__orb--one" />
           <div className="nx-home__orb nx-home__orb--two" />
           <div className="nx-home__preview">
             <div className="nx-home__preview-top">
-              <div><small>YOUR WORKSPACE</small><strong>Good morning.</strong></div>
+              <div><small>MONDAY / YOUR SPACE</small><strong>A good day starts here.</strong></div>
               <span className="nx-home__preview-avatar">N</span>
             </div>
             <div className="nx-home__preview-attendance">
-              <div><small>ATTENDANCE TODAY</small><strong>Stay on track</strong><span>Check in and keep your record up to date.</span></div>
-              <span className="nx-home__clock">◷</span>
+              <div><small>ATTENDANCE</small><strong>Make today count.</strong><span>One tap to keep your record current.</span></div>
+              <span className="nx-home__clock" aria-hidden="true">&#9719;</span>
             </div>
             <div className="nx-home__preview-grid">
-              <div><span className="nx-home__tile-icon">▤</span><small>Employee profile</small><strong>Your details</strong></div>
-              <div><span className="nx-home__tile-icon nx-home__tile-icon--yellow">◷</span><small>Attendance</small><strong>Recent activity</strong></div>
+              <div><span className="nx-home__tile-icon">01</span><small>YOUR PROFILE</small><strong>Details in one place</strong></div>
+              <div><span className="nx-home__tile-icon nx-home__tile-icon--yellow">02</span><small>YOUR TIME</small><strong>Attendance, made clear</strong></div>
             </div>
-            <div className="nx-home__preview-footer"><span /> Your people workspace is ready</div>
+            <div className="nx-home__preview-footer"><span /> A little more room to focus</div>
           </div>
-          <div className="nx-home__floating-note"><span>✦</span><div><strong>One connected place</strong><small>Your everyday essentials</small></div></div>
+          <div className="nx-home__floating-note"><span aria-hidden="true">&#10022;</span><div><strong>Everything in rhythm</strong><small>Your workday essentials</small></div></div>
         </div>
       </section>
 
       <section className="nx-home__features" id="features">
         <div className="nx-home__section-heading">
-          <span className="nx-auth__eyebrow">MADE FOR YOUR WORKDAY</span>
-          <h2>Less scattered. More connected.</h2>
+          <span className="nx-auth__eyebrow">YOUR DAY, ORGANIZED</span>
+          <h2>Less time looking. More time doing.</h2>
         </div>
         <div className="nx-home__feature-grid">
-          <article><span className="nx-home__feature-icon">◷</span><h3>Attendance, at a glance</h3><p>Check your daily attendance status and review previous check-in records.</p></article>
-          <article><span className="nx-home__feature-icon nx-home__feature-icon--yellow">▤</span><h3>Your details, up to date</h3><p>View and maintain the employee information associated with your account.</p></article>
-          <article><span className="nx-home__feature-icon nx-home__feature-icon--dark">⌁</span><h3>A calmer workspace</h3><p>Access your employee essentials through a clean, responsive experience.</p></article>
+          {features.map((feature, index) => (
+            <article key={feature.title}>
+              <span className={`nx-home__feature-icon ${index === 1 ? 'nx-home__feature-icon--yellow' : ''} ${index === 2 ? 'nx-home__feature-icon--dark' : ''}`}>{feature.icon}</span>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </article>
+          ))}
         </div>
       </section>
-      <footer className="nx-home__footer">© {new Date().getFullYear()} Nexora <span>·</span> Employee &amp; Workforce Management</footer>
+      <footer className="nx-home__footer">&copy; {new Date().getFullYear()} Nexora <span aria-hidden="true">/</span> People, made more connected.</footer>
     </main>
   );
 }

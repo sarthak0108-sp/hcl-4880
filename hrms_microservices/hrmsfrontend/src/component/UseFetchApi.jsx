@@ -28,7 +28,10 @@ const UseFetchApi = () => {
     }
   }, []);
 
-  useEffect(() => { fetchData(); }, [fetchData]);
+  useEffect(() => {
+    const requestId = window.setTimeout(() => { fetchData(); }, 0);
+    return () => window.clearTimeout(requestId);
+  }, [fetchData]);
 
   return (
     <main className="nexora-page nx-service-page">
