@@ -1,22 +1,151 @@
 #root:has(.nx-registration-page) {
+  display: block;
   width: 100%;
   max-width: none;
   min-height: 100vh;
   margin: 0;
   border: 0;
-  display: block;
   text-align: left;
 }
 
-.nx-registration-page .nx-auth__heading { margin-bottom: 23px; }
-.nx-registration-page .nx-auth__form { gap: 12px; }
-.nx-registration-form__split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.nx-registration-page .nx-auth__input-wrap { min-height: 48px; }
-.nx-registration-page .nx-auth__input-wrap input { height: 46px; min-width: 0; }
-.nx-registration-page .nx-auth__submit { margin-top: 5px; }
+.nx-registration-page {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(360px, 0.92fr) minmax(500px, 1.08fr);
+  background: #f4f6f2;
+  color: #192b29;
+}
 
-@media (max-width: 720px) {
-  #root:has(.nx-registration-page) { min-height: 100svh; }
+.nx-registration-page .nx-auth__showcase {
+  min-height: 100vh;
+  padding: clamp(32px, 5vw, 76px);
+  background:
+    radial-gradient(ellipse at 5% 100%, rgba(128, 187, 137, 0.2), transparent 43%),
+    radial-gradient(ellipse at 100% 15%, rgba(218, 225, 149, 0.11), transparent 35%),
+    #153330;
+}
+
+.nx-registration-page .nx-auth__showcase::before,
+.nx-registration-page .nx-auth__showcase::after { border-color: rgba(212, 232, 201, 0.13); }
+.nx-registration-page .nx-auth__showcase .nexora-brand__mark { background: #d9ecaa; box-shadow: none; }
+.nx-registration-page .nx-auth__showcase .nexora-brand__copy strong { color: #f5f6ec; }
+.nx-registration-page .nx-auth__showcase .nexora-brand__copy small { color: #b4c8bb; }
+.nx-registration-page .nx-auth__pitch { width: min(100%, 510px); padding: 66px 0; }
+.nx-registration-page .nx-auth__eyebrow { color: #c8db9e; }
+.nx-registration-page .nx-auth__eyebrow::before { background: #d6e9a1; box-shadow: 0 0 0 5px rgba(214, 233, 161, 0.14); }
+.nx-registration-page .nx-auth__pitch h1 {
+  max-width: 470px;
+  color: #f6f6ee;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -3.5px;
+  line-height: 1.02;
+}
+.nx-registration-page .nx-auth__pitch h1 span { color: #d6e9a1; }
+.nx-registration-page .nx-auth__pitch > p { color: #b7c8c0; font-size: 15px; }
+.nx-registration-page .nx-auth__preview {
+  width: min(100%, 405px);
+  margin: 42px 0 0 8px;
+  padding: 20px;
+  border: 1px solid rgba(239, 245, 230, 0.17);
+  border-radius: 19px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(5, 22, 19, 0.2);
+  transform: rotate(-1deg);
+  backdrop-filter: blur(12px);
+}
+.nx-registration-page .nx-auth__preview-avatar { background: #d6e9a1; color: #18332e; }
+.nx-registration-page .nx-auth__preview-user small { color: #b9ccc1; }
+.nx-registration-page .nx-auth__preview-user strong { color: #f5f6ec; }
+.nx-registration-page .nx-auth__preview-chip { background: #d6e9a1; color: #24402e; }
+.nx-registration-page .nx-auth__preview-attendance { background: #d6e9a1; color: #203a33; }
+.nx-registration-page .nx-auth__preview-attendance small,
+.nx-registration-page .nx-auth__preview-attendance span { color: #42624b; }
+.nx-registration-page .nx-auth__preview-balance { border-color: rgba(239, 245, 230, 0.13); background: rgba(18, 46, 42, 0.84); }
+.nx-registration-page .nx-auth__preview-balance small,
+.nx-registration-page .nx-auth__preview-balance span { color: #b9ccc1; }
+.nx-registration-page .nx-auth__preview-balance strong { color: #f5f6ec; }
+.nx-registration-page .nx-auth__preview-tools span { border-color: rgba(239, 245, 230, 0.13); background: rgba(15, 41, 37, 0.65); color: #d7e1d8; }
+.nx-registration-page .nx-auth__showcase-footer { color: #b2c4b9; }
+.nx-registration-page .nx-auth__footer-dots span { background: rgba(230, 241, 224, 0.24); }
+.nx-registration-page .nx-auth__footer-dots span:first-child { background: #d6e9a1; }
+
+.nx-registration-page .nx-auth__panel {
+  min-height: 100vh;
+  padding: 48px clamp(28px, 7vw, 100px);
+  background: #f4f6f2;
+}
+.nx-registration-page .nx-auth__inner { width: min(100%, 470px); }
+.nx-registration-page .nx-auth__heading { margin-bottom: 28px; }
+.nx-registration-page .nx-auth__heading .nx-auth__eyebrow { color: #55746a; }
+.nx-registration-page .nx-auth__heading .nx-auth__eyebrow::before { background: #97b66e; box-shadow: 0 0 0 5px rgba(151, 182, 110, 0.15); }
+.nx-registration-page .nx-auth__heading h2 {
+  margin-top: 15px;
+  color: #1c302d;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(32px, 3.4vw, 43px);
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+.nx-registration-page .nx-auth__heading p { color: #71817b; font-size: 13px; }
+.nx-registration-page .nx-auth__form { gap: 15px; }
+.nx-registration-page .nx-auth__field label {
+  margin-bottom: 7px;
+  color: #435650;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+.nx-registration-page .nx-auth__input-wrap {
+  min-height: 51px;
+  gap: 12px;
+  padding: 0 13px;
+  border: 1px solid #dce4dc;
+  border-radius: 10px;
+  background: #fff;
+}
+.nx-registration-page .nx-auth__input-wrap:focus-within {
+  border-color: #668d72;
+  box-shadow: 0 0 0 3px rgba(102, 141, 114, 0.13);
+}
+.nx-registration-page .nx-auth__input-icon { color: #82958b; }
+.nx-registration-page .nx-auth__input-wrap input { height: 49px; color: #1c302d; font-size: 13px; }
+.nx-registration-page .nx-auth__input-wrap input::placeholder { color: #a5b1aa; }
+.nx-registration-page .nx-auth__input-wrap input:-webkit-autofill {
+  -webkit-text-fill-color: #1c302d;
+  box-shadow: 0 0 0 1000px #fff inset;
+}
+.nx-registration-form__split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.nx-registration-page .nx-auth__toggle { color: #527764; }
+.nx-registration-page .nx-auth__submit {
+  min-height: 53px;
+  margin-top: 4px;
+  border-color: #193d35;
+  border-radius: 10px;
+  background: #193d35;
+  box-shadow: 0 8px 18px rgba(25, 61, 53, 0.13);
+}
+.nx-registration-page .nx-auth__submit:hover:not(:disabled) { background: #28594b; }
+.nx-registration-page .nx-auth__switch { color: #7b8983; }
+.nx-registration-page .nx-auth__text-link { color: #376a55; }
+.nx-registration-page .nx-auth__bottom { color: #9aa69f; }
+.nx-registration-page .nexora-alert { border-color: #efd2c5; background: #fff5ef; color: #9b533e; }
+
+@media (max-width: 900px) {
+  .nx-registration-page { display: block; }
+  .nx-registration-page .nx-auth__showcase { display: none; }
+  .nx-registration-page .nx-auth__panel { min-height: 100vh; padding: 48px 28px; }
+  .nx-registration-page .nx-auth__inner { width: min(100%, 500px); }
+}
+
+@media (max-width: 520px) {
+  .nx-registration-page .nx-auth__panel { padding: 28px 21px 24px; }
+  .nx-registration-page .nx-auth__mobile-brand { display: block; margin-bottom: 37px; }
+  .nx-registration-page .nx-auth__heading { margin-bottom: 23px; }
+  .nx-registration-page .nx-auth__heading h2 { font-size: 34px; }
   .nx-registration-page .nx-auth__form { gap: 13px; }
   .nx-registration-form__split { grid-template-columns: 1fr; gap: 13px; }
+  .nx-registration-page .nx-auth__bottom { margin-top: 36px; }
 }
