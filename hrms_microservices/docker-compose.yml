@@ -1,0 +1,88 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: hrms_db
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  eureka:
+    build:
+      context: ./hrmseurekaserver
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8031
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka:8031/eureka/
+
+  employee:
+    build:
+      context: ./hrmsdatabase
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8032
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/hrms_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka:8031/eureka/
+      SPRING_JPA_SHOW_SQL: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka:
+        condition: service_started
+
+  payroll:
+    build:
+      context: ./hrmspayroll
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8033
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/hrms_payroll?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka:8031/eureka/
+      SPRING_JPA_SHOW_SQL: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka:
+        condition: service_started
+
+  gateway:
+    build:
+      context: ./hrmsapigateway
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8030
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka:8031/eureka/
+    depends_on:
+      eureka:
+        condition: service_started
+      employee:
+        condition: service_started
+      payroll:
+        condition: service_started
+    ports:
+      - "8030:8030"
+
+  frontend:
+    build:
+      context: ./hrmsfrontend
+    restart: unless-stopped
+    depends_on:
+      gateway:
+        condition: service_started
+    ports:
+      - "8034:80"
+
+volumes:
+  mysql_data:
