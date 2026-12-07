@@ -62,3 +62,24 @@
 @media (max-width: 900px) { .nx-home__hero { min-height: 570px; grid-template-columns: 1fr 1fr; gap: 30px; padding-right: 5vw; padding-left: 5vw; } .nx-home__copy h1 { font-size: clamp(45px, 6vw, 62px); } .nx-home__visual { min-height: 400px; } .nx-home__preview { padding: 17px; } }
 @media (max-width: 680px) { .nx-home__header { min-height: 68px; padding: 10px 17px; } .nx-home__header .nexora-brand__mark { width: 37px; height: 37px; } .nx-home__header .nexora-brand__copy strong { font-size: 18px; } .nx-home__header .nexora-brand__copy small { font-size: 8px; } .nx-home__nav { gap: 13px; } .nx-home__nav > a:first-child { display: none; } .nx-home__hero { min-height: auto; grid-template-columns: 1fr; gap: 28px; padding: 52px 21px 58px; } .nx-home__copy h1 { font-size: clamp(45px, 12vw, 59px); letter-spacing: -3px; } .nx-home__copy > p { font-size: 13px; } .nx-home__visual { min-height: 355px; } .nx-home__preview { width: min(100%, 450px); } .nx-home__floating-note { right: 0; bottom: 0; } .nx-home__features { padding: 50px 19px 56px; } .nx-home__feature-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 25px; } .nx-home__feature-grid article { padding: 18px; } }
 @media (max-width: 380px) { .nx-home__header .nexora-brand__copy small { display: none; } .nx-home__nav { gap: 8px; } .nx-home__nav > a:not(.nexora-button) { font-size: 10px; } .nx-home__actions { gap: 13px; } }
+.nx-home { background: #f7f8fc; }
+.nx-home__header { border-color: #e6e8ef; background: #f7f8fc; }
+.nx-home__copy .nx-auth__eyebrow { color: #665ed5; }
+.nx-home__copy h1 { color: #1b2033; }
+.nx-home__copy h1 span { color: #635bdb; }
+.nx-home__trust-icon { background: #eeedff; color: #5148cb; }
+.nx-home__preview { border-color: #e5e7ee; box-shadow: 0 30px 85px rgba(31,39,72,.1); }
+.nx-home__preview-avatar { background: #eeedff; color: #5148cb; }
+.nx-home__preview-attendance { background: #1d2036; }
+.nx-home__clock { background: #c4beff; color: #25233c; }
+.nx-home__tile-icon { background: #efefff; color: #635bdb; }
+.nx-home__tile-icon--yellow { background: #f4f0ff; color: #766dcb; }
+.nx-home__floating-note > span { background: #efefff; color: #635bdb; }
+.nx-home__features { border-color: #e6e8ef; }
+.nx-home__section-heading h2 { color: #1b2033; }
+.nx-home__feature-grid article { border-color: #e7e8ef; background: #fbfbfd; }
+.nx-home__feature-icon { background: #efefff; color: #635bdb; }
+.nx-home__feature-icon--yellow { background: #f4f0ff; color: #766dcb; }
+.nx-home__feature-icon--dark { background: #1d2036; color: #c4beff; }
+.nx-home__feature-grid h3 { color: #252a40; }
+.nx-home__footer { border-color: #e6e8ef; }

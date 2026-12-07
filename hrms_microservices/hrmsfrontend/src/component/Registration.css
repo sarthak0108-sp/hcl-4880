@@ -19,3 +19,9 @@
 .nx-registration-page .nx-auth__input-mark { display: grid; width: 27px; height: 27px; flex: 0 0 27px; place-items: center; border-radius: 8px; background: #e7efe8; color: #4b765f; font-size: 7px; font-weight: 800; letter-spacing: .3px; }
 @media (max-width: 900px) { .nx-registration-page .nx-auth__inner { width: min(100%, 500px); } }
 @media (max-width: 520px) { #root:has(.nx-registration-page) { min-height: 100svh; } .nx-registration-page .nx-auth__inner { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; } .nx-registration-page .nx-registration-form__split { grid-template-columns: 1fr; gap: 13px; } }
+.nx-registration-page .nx-auth__panel { background: #f7f8fc; }
+.nx-registration-page .nx-auth__inner { border-color: #e7e8ef; background: #fff; box-shadow: 0 20px 55px rgba(31,39,72,.07); }
+.nx-registration-page .nx-auth__input-mark { background: #f0efff; color: #5a52cc; }
+.nx-registration-page .nx-auth__input-wrap:focus-within { border-color: #8d86ea; box-shadow: 0 0 0 3px rgba(99,91,219,.12); }
+.nx-registration-page .nx-auth__toggle,.nx-registration-page .nx-auth__text-link { color: #554dc8; }
+@media (max-width: 520px) { .nx-registration-page .nx-auth__inner { background: transparent; box-shadow: none; } }

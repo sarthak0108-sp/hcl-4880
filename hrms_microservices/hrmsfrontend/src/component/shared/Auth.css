@@ -64,3 +64,52 @@
 .nx-auth__form .nexora-alert { margin: 0; }
 @media (max-width: 900px) { .nx-auth { display: block; } .nx-auth__showcase { display: none; } .nx-auth__panel { min-height: 100vh; padding: 48px 28px; } .nx-auth__inner { width: min(100%, 480px); } }
 @media (max-width: 520px) { .nx-auth__panel { padding: 28px 21px 24px; } .nx-auth__mobile-brand { display: block; margin-bottom: 38px; } .nx-auth__heading { margin-bottom: 24px; } .nx-auth__form { gap: 14px; } .nx-auth__bottom { margin-top: 35px; } }
+
+.nx-auth { background: var(--nx-canvas); }
+.nx-auth__showcase { background: #191c31; }
+.nx-auth__showcase::before,.nx-auth__showcase::after { border-color: rgba(191, 186, 255, .1); }
+.nx-auth__showcase .nexora-brand__mark { background: #dedbff; }
+.nx-auth__showcase .nexora-brand__mark svg path:first-child { stroke: #655ce1; }
+.nx-auth__showcase .nexora-brand__mark svg path:last-child { stroke: #25233c; }
+.nx-auth__showcase .nexora-brand__copy strong { color: #f7f7fc; }
+.nx-auth__showcase .nexora-brand__copy small { color: #acb0c5; }
+.nx-auth__pitch h1 span { color: #b7adff; }
+.nx-auth__eyebrow { color: #7772d8; }
+.nx-auth__eyebrow::before { background: #a7a0ff; box-shadow: 0 0 0 5px rgba(167, 160, 255, .13); }
+.nx-auth__showcase .nx-auth__eyebrow { color: #c6c2ff; }
+.nx-auth__showcase .nx-auth__pitch > p,.nx-auth__showcase-footer { color: #b4b8cb; }
+.nx-auth__preview { border-color: rgba(255,255,255,.13); background: rgba(255,255,255,.07); }
+.nx-auth__preview-avatar { background: #c4beff; color: #25233c; }
+.nx-auth__preview-chip { background: rgba(167,160,255,.16); color: #d3ceff; }
+.nx-auth__preview-attendance { background: #c4beff; color: #25233c; }
+.nx-auth__preview-attendance small,.nx-auth__preview-attendance span { color: #555179; }
+.nx-auth__preview-balance { background: rgba(15,18,38,.68); }
+.nx-auth__panel { background: #f7f8fc; }
+.nx-auth__heading h2 { color: #1b2033; }
+.nx-auth__heading p { color: #788096; }
+.nx-auth__field label { color: #444a60; }
+.nx-auth__input-wrap { border-color: #e4e6ed; border-radius: 9px; }
+.nx-auth__input-wrap:focus-within { border-color: #8d86ea; box-shadow: 0 0 0 3px rgba(99,91,219,.12); }
+.nx-auth__input-wrap input { color: #1b2033; }
+.nx-auth__toggle,.nx-auth__text-link { color: #554dc8; }
+.nx-auth__input-wrap input:-webkit-autofill { -webkit-text-fill-color: #1b2033; }
+.nx-login__signal { border-color: rgba(255,255,255,.11); background: rgba(255,255,255,.04); }
+.nx-login__signal > span { background: rgba(167,160,255,.17); color: #c7c1ff; }
+.nx-login__signal strong { color: #f4f4fb; }
+.nx-login__signal small { color: #adb1c4; }
+.nx-registration__step { border-color: rgba(255,255,255,.11); background: rgba(255,255,255,.035); }
+.nx-registration__step > span { border-color: rgba(240,241,250,.2); color: #d2d3e2; }
+.nx-registration__step strong { color: #f4f4fb; }
+.nx-registration__step small { color: #adb1c4; }
+.nx-registration__step b { color: #c7c1ff; }
+.nx-registration__step--current { border-color: rgba(167,160,255,.35); background: rgba(167,160,255,.08); }
+.nx-registration__step--current > span { border-color: #a7a0ff; background: #a7a0ff; color: #24233c; }
+.nx-login-page .nx-auth__inner,.nx-registration-page .nx-auth__inner { border-color: #e7e8ef; border-radius: 16px; background: #fff; box-shadow: 0 20px 55px rgba(31,39,72,.07); }
+.nx-login-page .nx-auth__input-mark,.nx-registration-page .nx-auth__input-mark { background: #f0efff; color: #5a52cc; }
+.nx-login-page .nx-auth__panel,.nx-registration-page .nx-auth__panel { background: #f7f8fc; }
+.nx-auth__divider::before,.nx-auth__divider::after { background: #e5e7ee; }
+.nx-auth__switch { color: #788096; }
+.nx-auth__bottom { color: #9a9fb0; }
+.nexora-alert { border-color: #f0d7dc; background: #fff5f6; color: #a14c60; }
+.nexora-alert--success { border-color: #cde9dd; background: #effaf5; color: #247e61; }
+@media (max-width: 520px) { .nx-login-page .nx-auth__inner,.nx-registration-page .nx-auth__inner { background: transparent; box-shadow: none; } }
